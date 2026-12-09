@@ -32,7 +32,7 @@ export const projectsData: ProjectItem[] = [
     techStack: ['Java', 'Telegram Bot API', 'Linux', 'Raspberry Pi 5', 'systemd'],
     links: {
       telegram: 'https://t.me/tardisRPbot',
-      // github: 'https://github.com/AlexHanchak/...',
+      github: 'https://github.com/AlexHanchak/tardis_rp',
     },
     content: {
       de: {
@@ -66,7 +66,7 @@ export const projectsData: ProjectItem[] = [
     featured: true,
     techStack: ['Java', 'Spring Boot', 'PostgreSQL', 'Docker', 'REST API', 'React', 'TypeScript'],
     links: {
-      // github: 'https://github.com/AlexHanchak/...',
+      github: 'https://github.com/AlexHanchak/Gym-Biomechanics-Tracker',
     },
     content: {
       de: {
@@ -100,7 +100,8 @@ export const projectsData: ProjectItem[] = [
     featured: false,
     techStack: ['React', 'TypeScript', 'CSS Modules', 'Netlify'],
     links: {
-      github: 'https://github.com/AlexHanchak/hanchak-tech',
+      live: 'https://hanchak-tech.netlify.app/',
+      github: 'https://github.com/AlexHanchak/Hanchak-Tech',
     },
     content: {
       de: {

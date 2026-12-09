@@ -26,7 +26,7 @@ const UI_TEXT: Record<
       planned: 'Geplant',
     },
     githubBtn: 'GitHub',
-    liveBtn: 'Live Demo',
+    liveBtn: 'Zur Startseite',
     telegramBtn: 'Telegram Bot',
   },
   en: {
@@ -38,7 +38,7 @@ const UI_TEXT: Record<
       planned: 'Planned',
     },
     githubBtn: 'GitHub',
-    liveBtn: 'Live Demo',
+    liveBtn: 'Main Page',
     telegramBtn: 'Telegram Bot',
   },
 };
@@ -59,7 +59,9 @@ export const Projects: React.FC<ProjectsProps> = ({ lang = 'de' }) => {
 
         {selectedTech && (
           <div className={styles.activeFilter}>
-            <span>Filter: <strong>{selectedTech}</strong></span>
+            <span>
+              Filter: <strong>{selectedTech}</strong>
+            </span>
             <button
               type="button"
               className={styles.clearFilterBtn}
@@ -74,6 +76,10 @@ export const Projects: React.FC<ProjectsProps> = ({ lang = 'de' }) => {
       <div className={styles.grid}>
         {filteredProjects.map((project) => {
           const localized = project.content[lang];
+          const onlyGithub =
+            Boolean(project.links.github) &&
+            !project.links.telegram &&
+            !project.links.live;
 
           return (
             <article key={project.id} className={styles.card}>
@@ -136,7 +142,7 @@ export const Projects: React.FC<ProjectsProps> = ({ lang = 'de' }) => {
                     href={project.links.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={styles.secondaryLink}
+                    className={onlyGithub ? styles.primaryLink : styles.secondaryLink}
                   >
                     {t.githubBtn} ↗
                   </a>
