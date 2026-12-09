@@ -1,7 +1,7 @@
 import { useMemo, useState, type MouseEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import type { Language } from "../../components/layout/Header/Header";
-import { BLOG_POSTS } from "./blogPosts";
+import { BLOG_FILTER_TAGS, BLOG_POSTS } from "./blogPosts";
 import styles from "./Blog.module.css";
 
 interface BlogProps {
@@ -16,6 +16,7 @@ const UI_TEXT = {
       "Kurze Einblicke in mein Lernen, Projekte, 42 Heilbronn, Java und Dinge, die mich unterwegs beschäftigen.",
     allTags: "Alle Themen",
     readPost: "Beitrag lesen",
+    viewGithub: "Auf GitHub ansehen",
     backToBlog: "Zurück zum Blog",
     backToHome: "Zur Startseite",
     notFoundTitle: "Beitrag nicht gefunden",
@@ -28,6 +29,7 @@ const UI_TEXT = {
       "Short notes on learning, projects, 42 Heilbronn, Java, and topics I explore along the way.",
     allTags: "All topics",
     readPost: "Read post",
+    viewGithub: "View on GitHub",
     backToBlog: "Back to blog",
     backToHome: "Back to home",
     notFoundTitle: "Post not found",
@@ -35,21 +37,28 @@ const UI_TEXT = {
   },
 } as const;
 
+const GROUPED_TAG_ALIASES: Record<string, string[]> = {
+  "React & TypeScript": ["React", "TypeScript", "React & TypeScript"],
+  "Backend & SQL": ["SQL", "NoSQL", "Backend", "Spring Boot", "Backend & SQL"],
+  "Linux & Shell": ["Linux", "Shell", "Linux & Shell"],
+  "Cloud & DevOps": ["Google Cloud", "ML Pipeline", "Makefile", "Cloud & DevOps"],
+  "Security & Networks": ["Networking", "Security", "Security & Networks"],
+};
+
+function matchesFilterTag(postTags: string[], selectedTag: string): boolean {
+  if (selectedTag === "ALL") return true;
+  const aliases = GROUPED_TAG_ALIASES[selectedTag] ?? [selectedTag];
+  return postTags.some((tag) => aliases.includes(tag));
+}
+
 export const Blog = ({ lang }: BlogProps) => {
   const { slug } = useParams<{ slug?: string }>();
   const navigate = useNavigate();
   const [selectedTag, setSelectedTag] = useState<string>("ALL");
   const ui = UI_TEXT[lang];
 
-  const availableTags = useMemo(() => {
-    const tagSet = new Set<string>();
-    BLOG_POSTS.forEach((post) => post.tags.forEach((tag) => tagSet.add(tag)));
-    return Array.from(tagSet);
-  }, []);
-
   const filteredPosts = useMemo(() => {
-    if (selectedTag === "ALL") return BLOG_POSTS;
-    return BLOG_POSTS.filter((post) => post.tags.includes(selectedTag));
+    return BLOG_POSTS.filter((post) => matchesFilterTag(post.tags, selectedTag));
   }, [selectedTag]);
 
   const handleCardClick = (event: MouseEvent<HTMLElement>, postSlug: string) => {
@@ -125,6 +134,19 @@ export const Blog = ({ lang }: BlogProps) => {
               <p key={index}>{paragraph}</p>
             ))}
           </div>
+
+          {post.githubUrl && (
+            <div className={styles.articleActions}>
+              <a
+                href={post.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.primaryBtn}
+              >
+                {ui.viewGithub} →
+              </a>
+            </div>
+          )}
         </article>
       </div>
     );
@@ -149,7 +171,7 @@ export const Blog = ({ lang }: BlogProps) => {
           >
             {ui.allTags}
           </button>
-          {availableTags.map((tag) => (
+          {BLOG_FILTER_TAGS.map((tag) => (
             <button
               key={tag}
               type="button"

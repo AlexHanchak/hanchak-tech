@@ -9,6 +9,7 @@ export interface BlogPost {
   slug: string;
   date: string;
   tags: string[];
+  githubUrl?: string;
   de: BlogPostLocalized;
   en: BlogPostLocalized;
 }
@@ -31,6 +32,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "current-project-self-taught-to-structured-training",
     date: "12/2026",
     tags: ["React & TypeScript", "Java", "Ausbildung", "Backend & SQL"],
+    githubUrl: "https://github.com/AlexHanchak/hanchak-tech",
     de: {
       title: "Aktuelles Projekt und warum ich strukturierte Praxis im Team suche",
       excerpt:
@@ -112,6 +114,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "exploring-swift-task-manager-and-finding-my-stack",
     date: "09/2025",
     tags: ["Swift", "Xcode", "Task Manager", "Stack"],
+    githubUrl: "https://github.com/AlexHanchak/TaskManager",
     de: {
       title: "Ausflug nach Swift mit Task Manager: Was mir an anderen Sprachen hilft",
       excerpt:
@@ -139,6 +142,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "java-journey-home-accounting-and-tardis-rp-bot",
     date: "02/2025",
     tags: ["Java", "Telegram Bot", "Linux & Shell", "Cloud & DevOps"],
+    githubUrl: "https://github.com/AlexHanchak/tardis_rp",
     de: {
       title: "Mein Weg zu Java: Haushaltsbuchhaltung und TARDIS RP Bot",
       excerpt:
@@ -166,6 +170,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "germany-2022-c-projects-and-ausbildung-path",
     date: "12/2022",
     tags: ["C", "Python", "Ausbildung", "Linux & Shell"],
+    githubUrl: "https://github.com/AlexHanchak/lib",
     de: {
       title: "Ankunft in Deutschland 2022: C-Projekte und der Weg zur Ausbildung",
       excerpt:
